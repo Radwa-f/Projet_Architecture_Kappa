@@ -2,7 +2,7 @@
 
 A complete real-time streaming pipeline for automatic news article classification using Apache Kafka, Apache NiFi, Spark ML, Elasticsearch, and Kibana.
 
-![Architecture](assets/architecture.png)
+![Architecture](https://github.com/user-attachments/assets/d4679c0e-f96c-44e2-8567-38c3c291dc10)
 
 ## 📋 Table of Contents
 
