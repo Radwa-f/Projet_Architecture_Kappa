@@ -1,10 +1,10 @@
-# 🚀 Kappa Architecture for Real-Time News Classification
+# Kappa Architecture for Real-Time News Classification
 
 A complete real-time streaming pipeline for automatic news article classification using Apache Kafka, Apache NiFi, Spark ML, Elasticsearch, and Kibana.
 
 ![Architecture](https://github.com/user-attachments/assets/d4679c0e-f96c-44e2-8567-38c3c291dc10)
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -22,7 +22,7 @@ A complete real-time streaming pipeline for automatic news article classificatio
 - [Contributors](#contributors)
 - [License](#license)
 
-## 🎯 Overview
+## Overview
 
 This project implements a **Kappa Architecture** for real-time analysis and classification of news articles. The system ingests streaming data from NewsAPI, processes it through a unified streaming pipeline, classifies articles into categories using a Naive Bayes model, and visualizes results in real-time dashboards.
 
@@ -64,7 +64,7 @@ Unlike Lambda Architecture which maintains separate batch and speed layers, Kapp
 - **Consistency**: No synchronization between layers
 - **Reprocessing**: Replay from Kafka log when needed
 
-## 🛠️ Technologies
+## Technologies
 
 | Component | Technology | Purpose | Hosting |
 |-----------|------------|---------|---------|
@@ -76,7 +76,7 @@ Unlike Lambda Architecture which maintains separate batch and speed layers, Kapp
 | Storage | Elasticsearch 8.11 | Indexed storage | Elastic Cloud |
 | Visualization | Kibana | Real-time dashboards | Elastic Cloud |
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 kappa-news-classification/
@@ -96,13 +96,13 @@ kappa-news-classification/
     └── architecture.png          # Architecture diagram
 ```
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 
 - AWS Account (Free Tier)
 - Azure Account (Student or Free Trial)
-- Elastic Cloud Account (14-day trial)
+- Elastic Cloud Account on azure
 - NewsAPI Key (free tier)
 - Docker installed locally
 
@@ -219,7 +219,7 @@ model = pipeline.fit(train_df)
 model.save("/FileStore/models/news_classifier_final")
 ```
 
-## 📊 Results
+## Results
 
 ### Model Performance
 
@@ -248,7 +248,7 @@ model.save("/FileStore/models/news_classifier_final")
 | Throughput | 60-100 articles/min |
 | Streaming Batch Interval | 10 seconds |
 
-## 🖥️ Usage
+## Usage
 
 ### 1. Start Kafka Consumer (Test)
 
@@ -275,15 +275,14 @@ Execute the streaming notebook in Databricks to start consuming from Kafka and s
 
 Access Kibana dashboards to see real-time classification results.
 
-## 👥 Contributors
+## Contributors
 
-- **[Your Name]** - Spark ML & Streaming, Elasticsearch, Kibana
-- **[Teammate Name]** - AWS Infrastructure, NiFi, Kafka
+- **[Amine Boktaya]** - AWS Infrastructure, NiFi, Kafka
+- **[Radwa Fattouhi]** - Spark ML & Streaming, Elasticsearch, Kibana
 
-## 📄 License
+
+## License
 
 This project is part of the Big Data course at ENSA El Jadida, 2024-2025.
 
 ---
-
-⭐ If you found this project helpful, please give it a star!
