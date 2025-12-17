@@ -1,0 +1,31 @@
+version: '3'
+services:
+  kafka:
+    image: apache/kafka:3.7.0
+    container_name: kafka
+    restart: always
+    ports:
+      - '9092:9092'
+      - '9093:9093'
+    environment:
+      # ID settings
+      - KAFKA_NODE_ID=1
+      - KAFKA_PROCESS_ROLES=broker,controller
+
+      # Networking (Internal vs External)
+      - KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9094,EXTERNAL://:9093
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://172.31.70.4:9092,EXTERNAL://44.192.13.26:9093
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+
+      # Controller Quorum
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9094
+
+      # Free Tier Survival (Memory Limits)
+      - KAFKA_HEAP_OPTS=-Xmx400m -Xms400m
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+volumes:
+  kafka_data:

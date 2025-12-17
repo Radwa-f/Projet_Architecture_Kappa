@@ -1,0 +1,26 @@
+version: '3'
+services:
+  nifi:
+    image: apache/nifi:1.28.0
+    container_name: nifi
+    restart: always
+    ports:
+      - '8443:8443'  # HTTPS Port
+    environment:
+      # Set your login details here explicitly
+      - SINGLE_USER_CREDENTIALS_USERNAME=admin
+      - SINGLE_USER_CREDENTIALS_PASSWORD=password123456
+
+      # Memory Limits (Crucial for t2.micro)
+      - NIFI_JVM_HEAP_INIT=256m
+      - NIFI_JVM_HEAP_MAX=512m
+      - NIFI_WEB_PROXY_HOST=44.192.26.144:8443
+    volumes:
+      - nifi_data:/opt/nifi/nifi-current/conf
+      - nifi_flow:/opt/nifi/nifi-current/flowfile_repository
+      - nifi_content:/opt/nifi/nifi-current/content_repository
+
+volumes:
+  nifi_data:
+  nifi_flow:
+  nifi_content:
