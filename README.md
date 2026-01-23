@@ -283,6 +283,6 @@ Access Kibana dashboards to see real-time classification results.
 
 ## License
 
-This project is part of the Big Data course at ENSA El Jadida, 2024-2025.
+This project is part of the Big Data course at ENSA El Jadida, 2024-2025. Under MIT License (See license file)
 
 ---
